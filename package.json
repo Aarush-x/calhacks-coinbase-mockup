@@ -1,9 +1,11 @@
 {
   "name": "ai-coinbase",
   "version": "1.0.0",
-  "description": "A Coinbase inspired crypto dashboard with AI integration for trend analysis, market insights, and portfolio recommendations, revolutionizing the future of crypto",
+  "description": "A Coinbase inspired trading dashboard with AI integration for trend analysis, market insights, and portfolio recommendations",
   "main": "index.js",
   "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -20,6 +22,16 @@
   "dependencies": {
     "express": "^5.1.0",
     "openai": "^6.6.0",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+  "@alpacahq/alpaca-trade-api": "^3.1.3",
+    "yahoo-finance2": "^2.7.0",
+    "node-cache": "^5.1.2",
+    "dotenv": "^16.0.3",
+    "node-fetch": "^3.3.2",
+    "cors": "^2.8.5",
+    "axios": "^1.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
   }
 }

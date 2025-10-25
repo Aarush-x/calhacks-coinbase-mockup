@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ai-Coinbase Demo</title>
+  <link rel="stylesheet" href="/demo/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Ai-Coinbase — Demo</h1>
+    <div class="controls">
+      <input id="symbol" placeholder="Ticker e.g. AAPL" />
+      <select id="risk">
+        <option value="conservative">Conservative</option>
+        <option value="balanced" selected>Balanced</option>
+        <option value="aggressive">Aggressive</option>
+      </select>
+      <input id="capital" type="number" placeholder="Capital e.g. 1000" value="1000" />
+      <select id="strategySelect" multiple size="4">
+        <option value="ma-crossover">MA Crossover (50/200)</option>
+        <option value="breakout">Breakout</option>
+        <option value="donchian">Donchian Channels</option>
+        <option value="rsi">RSI</option>
+        <option value="macd">MACD</option>
+        <option value="bollinger">Bollinger Bands</option>
+      </select>
+      <button id="priceBtn">Get Price</button>
+      <button id="sentimentBtn">Get Sentiment</button>
+      <button id="suggestBtn">Suggest Trade</button>
+      <button id="buyBtn">Place Buy Order (paper)</button>
+    </div>
+
+  <div id="sentimentPanel" class="panel" style="display:none">
+      <div class="summary">
+        <div id="sourceBadge" class="badge">source</div>
+        <div id="scores">
+          <div>Raw score: <span id="rawScore">-</span></div>
+          <div>LLM score: <span id="llmScore">-</span></div>
+        </div>
+        <label class="toggle"><input id="compareToggle" type="checkbox" /> Compare raw vs LLM</label>
+      </div>
+      <div class="highlights">
+        <div>
+          <h4>Top Positive</h4>
+          <ul id="posList"></ul>
+        </div>
+        <div>
+          <h4>Top Negative</h4>
+          <ul id="negList"></ul>
+        </div>
+        <div>
+          <h4>Recent Neutral</h4>
+          <ul id="neuList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="chartPanel" class="panel" style="display:none;margin-top:12px">
+      <canvas id="priceChart" width="800" height="300"></canvas>
+    </div>
+
+    <div id="suggestPanel" class="panel" style="display:none;margin-top:12px">
+      <h3>Suggestion</h3>
+      <div id="suggestContent"></div>
+    </div>
+
+    <div id="articleModal" class="modal" style="display:none">
+      <button id="closeModal">Close</button>
+      <iframe id="articleFrame" style="width:100%;height:90vh;border:none"></iframe>
+    </div>
+  </div>
+  <script src="/demo/main.js"></script>
+</body>
+</html>
